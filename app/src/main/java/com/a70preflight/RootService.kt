@@ -41,9 +41,8 @@ class RootService : IRootService.Stub() {
             device == "a70q" &&
             product == "a70qxx" &&
             sdk == "30" &&
-            abi == "arm64-v8a" &&
-            tmpWritable &&
-            helpersOk
+            abi == "arm64-v8a"
+        val environmentPassed = tmpWritable && helpersOk
 
         return buildString {
             appendLine("PROFILE=${if (profilePassed) "PASS" else "FAIL"}")
@@ -63,6 +62,7 @@ class RootService : IRootService.Stub() {
             appendLine("CORE_PATTERN=$corePattern")
             appendLine("TMP_WRITABLE=${if (tmpWritable) "PASS" else "FAIL"}")
             appendLine("HELPERS=${if (helpersOk) "PASS" else "FAIL"}")
+            appendLine("ENVIRONMENT=${if (environmentPassed) "PASS" else "FAIL"}")
             for ((name, available) in helperStatus) appendLine("$name=${if (available) "PASS" else "FAIL"}")
         }.trim()
     }

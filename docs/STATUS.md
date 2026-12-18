@@ -4,6 +4,12 @@
 
 The current app version is 0.7.0. It connects to Shizuku, verifies the UserService UID, and collects device/build information plus selected read-only environment checks.
 
+The report keeps two concepts separate:
+- `PROFILE` checks the exact configured device, firmware fingerprint, kernel, Android API, and ABI.
+- `ENVIRONMENT` summarizes temporary-directory writability and required helper availability.
+
+This prevents a missing helper or a storage permission issue from being misreported as a device/firmware mismatch. Individual checks remain visible in the report.
+
 A reported preflight run returned:
 - `PROFILE=PASS`
 - `UID=PASS value=2000 expected=2000`
